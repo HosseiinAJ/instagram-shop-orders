@@ -1,0 +1,13 @@
+.git
+.gitignore
+.idea
+.next
+node_modules
+src/generated
+.env*
+*.log
+*.tsbuildinfo
+.DS_Store
+coverage
+dist
+out

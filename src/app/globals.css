@@ -1,0 +1,478 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --color-background: #edf2f4;
+  --color-foreground: #18272a;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f4f7f8;
+  --color-primary: #123f42;
+  --color-primary-soft: #dceceb;
+  --color-accent: #d9563f;
+  --color-accent-soft: #fbe2dc;
+  --color-border: #c7d2d6;
+  --color-muted: #607176;
+  --color-success: #147259;
+  --color-warning: #966015;
+  --color-destructive: #b82f3f;
+  --color-control-border: #91a5ab;
+  --color-control-hover: #f0f6f6;
+  --color-focus-ring: #8fc7c5;
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background:
+    radial-gradient(
+      58rem 34rem at -8% -12%,
+      color-mix(in srgb, var(--color-surface) 92%, transparent),
+      transparent 64%
+    ),
+    radial-gradient(
+      52rem 34rem at 108% -4%,
+      color-mix(in srgb, var(--color-primary-soft) 72%, transparent),
+      transparent 68%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-surface-soft) 72%, var(--color-background)) 0%,
+      var(--color-background) 54%,
+      color-mix(in srgb, var(--color-primary-soft) 38%, var(--color-background)) 100%
+    );
+  background-attachment: fixed;
+  overflow: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+  color: var(--color-foreground);
+}
+
+main :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not([type="hidden"]) {
+  border-width: 1px;
+  border-color: var(--color-control-border);
+  background: var(--color-surface);
+  box-shadow: none;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease,
+    outline-color 180ms ease;
+}
+
+main
+  :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not(
+    [type="hidden"]
+  ):hover {
+  border-color: color-mix(in srgb, var(--color-primary) 55%, var(--color-control-border));
+  background: var(--color-control-hover);
+}
+
+main
+  :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not(
+    [type="hidden"]
+  ):focus {
+  border-color: var(--color-primary);
+  background: var(--color-surface);
+  outline: 3px solid color-mix(in srgb, var(--color-focus-ring) 56%, transparent);
+  outline-offset: 1px;
+  --tw-ring-color: transparent;
+}
+
+main
+  :is(input, textarea, select):not([type="checkbox"]):not([type="radio"]):not(
+    [type="hidden"]
+  ):read-only {
+  border-color: var(--color-border);
+  background: var(--color-surface-soft);
+  color: var(--color-muted);
+}
+
+main :is(input, textarea, select, button):disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+main :is(input[type="checkbox"], input[type="radio"]) {
+  border-color: var(--color-control-border);
+  color: var(--color-primary);
+}
+
+.admin-scroll :is(button, a)[class*="border-white"][class*="bg-white"],
+.admin-scroll :is(button, a)[class*="border-white"][class*="bg-surface"] {
+  border-color: var(--color-control-border);
+  background: var(--color-surface);
+}
+
+.admin-scroll :is(button, a)[class*="border-white"][class*="bg-white"]:hover,
+.admin-scroll :is(button, a)[class*="border-white"][class*="bg-surface"]:hover {
+  border-color: var(--color-primary);
+  background: var(--color-control-hover);
+}
+
+main thead {
+  background-color: color-mix(in srgb, var(--color-surface-soft) 70%, transparent);
+}
+
+main tbody tr {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+main tbody tr:hover {
+  background-color: color-mix(in srgb, var(--color-accent-soft) 26%, transparent);
+}
+
+main [class~="bg-primary"],
+[class~="hover:bg-primary"]:hover,
+.group:hover [class~="group-hover:bg-primary"] {
+  background-color: var(--color-primary);
+  background-image: none;
+  color: #ffffff;
+}
+
+main [class~="bg-primary"] svg,
+[class~="hover:bg-primary"]:hover svg,
+.group:hover [class~="group-hover:bg-primary"] svg {
+  color: currentColor;
+}
+
+main a[class~="bg-primary"]:hover,
+main button[class~="bg-primary"]:hover {
+  filter: saturate(1.08) brightness(1.02);
+}
+
+.admin-scroll {
+  scrollbar-color: color-mix(in srgb, var(--color-primary) 34%, transparent) transparent;
+  scrollbar-width: thin;
+}
+
+.admin-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.admin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-scroll::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary) 30%, transparent);
+  background-clip: padding-box;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-primary) 28%, transparent);
+  outline-offset: 3px;
+}
+
+.login-page {
+  background:
+    radial-gradient(
+      46rem 30rem at -4% 104%,
+      color-mix(in srgb, var(--color-surface) 82%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      44rem 28rem at 104% -4%,
+      color-mix(in srgb, var(--color-primary-soft) 78%, transparent),
+      transparent 70%
+    ),
+    var(--color-background);
+}
+
+.login-wash {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(2px);
+  opacity: 0.55;
+}
+
+.login-wash-one {
+  right: -7rem;
+  top: 13%;
+  width: 14rem;
+  height: 14rem;
+  background: var(--color-primary-soft);
+}
+
+.login-wash-two {
+  bottom: -9rem;
+  left: 23%;
+  width: 22rem;
+  height: 22rem;
+  background: var(--color-surface);
+}
+
+.login-story {
+  background:
+    radial-gradient(
+      34rem 24rem at 15% 0%,
+      color-mix(in srgb, var(--color-accent) 25%, transparent),
+      transparent 65%
+    ),
+    var(--color-primary);
+}
+
+.story-ring {
+  position: absolute;
+  border: 1px solid color-mix(in srgb, white 13%, transparent);
+  border-radius: 999px;
+}
+
+.story-ring-one {
+  width: 34rem;
+  height: 34rem;
+  left: -14rem;
+  bottom: -20rem;
+}
+
+.story-ring-two {
+  width: 24rem;
+  height: 24rem;
+  left: -9rem;
+  bottom: -15rem;
+}
+
+.landing-page {
+  scroll-behavior: smooth;
+  background:
+    radial-gradient(
+      54rem 38rem at 102% 4%,
+      color-mix(in srgb, var(--color-primary-soft) 84%, transparent),
+      transparent 68%
+    ),
+    radial-gradient(
+      42rem 32rem at -5% 20%,
+      color-mix(in srgb, var(--color-accent-soft) 55%, transparent),
+      transparent 72%
+    ),
+    linear-gradient(180deg, var(--color-surface-soft) 0%, var(--color-background) 58%, #e7eff0 100%);
+}
+
+.landing-glass {
+  border: 1px solid color-mix(in srgb, white 82%, var(--color-border));
+  background: color-mix(in srgb, var(--color-surface) 74%, transparent);
+  backdrop-filter: blur(22px);
+}
+
+.landing-orb {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  filter: blur(1px);
+}
+
+.landing-orb-primary {
+  top: -18rem;
+  right: -10rem;
+  width: 42rem;
+  height: 42rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 10%, transparent);
+}
+
+.landing-orb-accent {
+  top: 34rem;
+  left: -6rem;
+  width: 13rem;
+  height: 13rem;
+  background: color-mix(in srgb, var(--color-accent-soft) 68%, transparent);
+}
+
+.landing-dashboard-frame {
+  box-shadow: 0 30px 90px color-mix(in srgb, var(--color-primary) 13%, transparent);
+}
+
+.landing-float-card {
+  animation: landing-float 5s ease-in-out infinite;
+}
+
+.landing-reveal {
+  animation: landing-reveal 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.landing-reveal-delay {
+  animation-delay: 140ms;
+}
+
+@keyframes landing-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes landing-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page {
+    scroll-behavior: auto;
+  }
+
+  .landing-reveal,
+  .landing-float-card {
+    animation: none;
+  }
+}
+
+.public-order-page {
+  background:
+    radial-gradient(
+      36rem 28rem at 100% 0%,
+      color-mix(in srgb, var(--color-primary-soft) 88%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      28rem 22rem at 0% 100%,
+      color-mix(in srgb, var(--color-accent-soft) 52%, transparent),
+      transparent 74%
+    ),
+    var(--color-background);
+}
+
+.invoice-surface {
+  backdrop-filter: blur(22px);
+}
+
+@media print {
+  @page {
+    margin: 10mm;
+    size: auto;
+  }
+
+  html,
+  body {
+    overflow: visible;
+    background: #ffffff;
+  }
+
+  .public-order-page {
+    height: auto;
+    overflow: visible;
+    padding: 0;
+    background: #ffffff;
+  }
+
+  .public-order-page > div {
+    max-width: none;
+  }
+
+  .invoice-surface {
+    break-inside: avoid;
+    border-color: #d8dfe1;
+    background: #ffffff;
+    backdrop-filter: none;
+  }
+
+  .print-hidden {
+    display: none;
+  }
+}
+
+.login-preview {
+  animation: login-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.login-field {
+  border-color: var(--color-control-border);
+  background: var(--color-surface);
+}
+
+main .login-field input,
+main .login-field input:hover,
+main .login-field input:focus {
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.login-field input:focus-visible {
+  outline: none;
+}
+
+.login-field:focus-within {
+  border-color: color-mix(in srgb, var(--color-accent) 62%, var(--color-border));
+  background: var(--color-surface);
+  outline: 4px solid color-mix(in srgb, var(--color-accent) 13%, transparent);
+}
+
+[data-tone="accent"] {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+[data-tone="success"] {
+  background: color-mix(in srgb, var(--color-success) 11%, white);
+  color: var(--color-success);
+}
+
+[data-tone="warning"] {
+  background: color-mix(in srgb, var(--color-warning) 12%, white);
+  color: var(--color-warning);
+}
+
+[data-tone="soft"] {
+  background: color-mix(in srgb, var(--color-border) 34%, white);
+  color: var(--color-foreground);
+}
+
+@keyframes login-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+  }
+}

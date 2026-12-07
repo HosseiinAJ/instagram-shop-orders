@@ -1,0 +1,49 @@
+{
+  "name": "instagram-shop-orders",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "start:prod": "npm run db:migrate:deploy && npm run db:health && next start",
+    "check": "biome check .",
+    "check:write": "biome check --write .",
+    "format": "biome format --write .",
+    "test": "node --import ./tests/setup-test-env.ts --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "prisma generate",
+    "db:migrate": "npm run db:migrate:dev",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:migrate:deploy": "prisma migrate deploy",
+    "db:health": "node --experimental-strip-types prisma/health.ts",
+    "db:reset:local": "node --experimental-strip-types prisma/reset-local.ts",
+    "db:seed": "prisma db seed",
+    "db:super-admin": "node --experimental-strip-types prisma/provision-super-admin.ts",
+    "db:studio": "prisma studio"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.8.0",
+    "@prisma/client": "7.8.0",
+    "dotenv": "17.4.2",
+    "exceljs": "4.4.0",
+    "lucide-react": "1.23.0",
+    "next": "16.2.10",
+    "pg": "8.22.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.2",
+    "@tailwindcss/forms": "0.5.11",
+    "@types/node": "26.1.0",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "autoprefixer": "10.5.2",
+    "postcss": "8.5.16",
+    "prisma": "7.8.0",
+    "tailwindcss": "3.4.19",
+    "typescript": "6.0.3"
+  }
+}

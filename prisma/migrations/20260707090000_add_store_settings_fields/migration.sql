@@ -1,0 +1,4 @@
+ALTER TABLE "Store"
+ADD COLUMN "phone" TEXT,
+ADD COLUMN "address" TEXT,
+ADD COLUMN "logoUrl" TEXT;
